@@ -70,13 +70,15 @@
             <artifactId>gson</artifactId>
             <version>${gson.version}</version>
         </dependency>
+        <!--
 
-        <dependency>
-            <groupId>com.qcloud</groupId>
-            <artifactId>ofs-sdk-definition</artifactId>
-            <version>1.0.2</version>
-        </dependency>
+                <dependency>
+                    <groupId>com.qcloud</groupId>
+                    <artifactId>ofs-sdk-definition</artifactId>
+                    <version>1.0.2</version>
+                </dependency>
 
+        -->
         <dependency>
             <groupId>com.qcloud</groupId>
             <artifactId>chdfs_hadoop_plugin_network</artifactId>
