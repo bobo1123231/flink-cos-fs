@@ -48,6 +48,9 @@
                                     <shadedPattern>org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos</shadedPattern>
                                 </relocation>
                             </relocations>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+                            </transformers>
                             <filters>
                                 <filter>
                                     <artifact>*:*</artifact>
