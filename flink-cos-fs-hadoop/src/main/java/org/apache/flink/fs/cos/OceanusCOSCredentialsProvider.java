@@ -18,13 +18,13 @@
 
 package org.apache.flink.fs.cos;
 
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.COSCredentials;
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.COSCredentialsProvider;
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.CredentialsEndpointProvider;
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.InstanceCredentialsFetcher;
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.InstanceCredentialsProvider;
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.InstanceProfileCredentials;
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.exception.CosClientException;
+import com.qcloud.cos.auth.COSCredentials;
+import com.qcloud.cos.auth.COSCredentialsProvider;
+import com.qcloud.cos.auth.CredentialsEndpointProvider;
+import com.qcloud.cos.auth.InstanceCredentialsFetcher;
+import com.qcloud.cos.auth.InstanceCredentialsProvider;
+import com.qcloud.cos.auth.InstanceProfileCredentials;
+import com.qcloud.cos.exception.CosClientException;
 
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.CosNConfigKeys;

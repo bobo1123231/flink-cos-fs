@@ -18,7 +18,7 @@
 
 package org.apache.flink.fs.cos;
 
-import org.apache.flink.fs.coshadoop.shaded.com.qcloud.cos.auth.CredentialsEndpointProvider;
+import com.qcloud.cos.auth.CredentialsEndpointProvider;
 
 import java.io.IOException;
 import java.net.URI;

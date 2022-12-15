@@ -60,6 +60,8 @@
         <maven.compiler.target>8</maven.compiler.target>
         <flink.version>1.13.6</flink.version>
         <fs.hadoopshaded.version>3.1.0</fs.hadoopshaded.version>
+        <fs.cos.sdk.version>5.6.69</fs.cos.sdk.version>
+        <fs.cosn.version>8.1.4</fs.cosn.version>
     </properties>
 
     <modules>
@@ -67,7 +69,6 @@
         <module>flink-cos-fs-hadoop</module>
         <module>flink-fs-hadoop-shaded</module>
         <module>flink-cos-fs-examples</module>
-        <module>flink-cos-fs-hadoop-oceanus</module>
     </modules>
 
     <dependencies>
