@@ -29,18 +29,18 @@
             <scope>provided</scope>
         </dependency>
 
-        <dependency>
-            <groupId>com.qcloud</groupId>
-            <artifactId>cos_api-bundle</artifactId>
-            <version>${fs.cos.sdk.version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.qcloud.cos</groupId>
-            <artifactId>hadoop-cos</artifactId>
-            <version>${fs.hadoopshaded.version}-${fs.cosn.version}</version>
-            <scope>provided</scope>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.qcloud</groupId>-->
+<!--            <artifactId>cos_api-bundle</artifactId>-->
+<!--            <version>${fs.cos.sdk.version}</version>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.qcloud.cos</groupId>-->
+<!--            <artifactId>hadoop-cos</artifactId>-->
+<!--            <version>${fs.hadoopshaded.version}-${fs.cosn.version}</version>-->
+<!--            <scope>provided</scope>-->
+<!--        </dependency>-->
 
         <dependency>
             <groupId>com.qcloud.cos</groupId>
