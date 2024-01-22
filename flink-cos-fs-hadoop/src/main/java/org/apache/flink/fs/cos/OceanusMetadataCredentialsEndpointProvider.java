@@ -19,6 +19,8 @@
 package org.apache.flink.fs.cos;
 
 import com.qcloud.cos.auth.CredentialsEndpointProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.net.URI;
@@ -26,9 +28,17 @@ import java.net.URISyntaxException;
 
 /** An implementation of {@link CredentialsEndpointProvider} which gets credentials from oceanus. */
 public class OceanusMetadataCredentialsEndpointProvider extends CredentialsEndpointProvider {
+    private static final Logger LOG = LoggerFactory.getLogger(OceanusMetadataCredentialsEndpointProvider.class);
 
     @Override
     public URI getCredentialsEndpoint() throws URISyntaxException, IOException {
-        return new URI("http://credentials-provider-service.oceanus:7856/access_key");
+        String credentialNamespace = "oceanus";
+        String credentialNamespaceFromEnv = System.getenv("CREDENTIAL_NAMESPACE");
+        if (credentialNamespaceFromEnv != null && !credentialNamespaceFromEnv.isEmpty() ) {
+            credentialNamespace = credentialNamespaceFromEnv;
+        }
+        String URL = String.format("http://credentials-provider-service.%s:7856/access_key", credentialNamespace);
+        LOG.info("Credential Url: {}", URL);
+        return new URI(URL);
     }
 }
