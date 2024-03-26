@@ -38,7 +38,6 @@ public class OceanusMetadataCredentialsEndpointProvider extends CredentialsEndpo
             credentialNamespace = credentialNamespaceFromEnv;
         }
         String URL = String.format("http://credentials-provider-service.%s:7856/access_key", credentialNamespace);
-        LOG.info("Credential Url: {}", URL);
         return new URI(URL);
     }
 }
