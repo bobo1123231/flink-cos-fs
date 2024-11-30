@@ -121,7 +121,16 @@ public class COSRecoverableFsDataOutputStream extends RecoverableFsDataOutputStr
 
     @Override
     public void sync() throws IOException {
-        fileStream.sync();
+        lock();
+        try {
+            fileStream.flush();
+            openNewPartIfNecessary(userDefinedMinPartSize);
+            Committer committer = upload.snapshotAndGetCommitter();
+            committer.commitAfterRecovery();
+            closeForCommit();
+        } finally {
+            unlock();
+        }
     }
 
     @Override
