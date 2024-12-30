@@ -124,10 +124,6 @@ public class COSRecoverableFsDataOutputStream extends RecoverableFsDataOutputStr
         lock();
         try {
             fileStream.flush();
-            openNewPartIfNecessary(userDefinedMinPartSize);
-            Committer committer = upload.snapshotAndGetCommitter();
-            committer.commitAfterRecovery();
-            closeForCommit();
         } finally {
             unlock();
         }
