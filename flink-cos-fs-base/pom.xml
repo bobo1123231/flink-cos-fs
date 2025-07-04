@@ -5,7 +5,7 @@
     <parent>
         <artifactId>flink-cos-fs</artifactId>
         <groupId>com.qcloud.cos</groupId>
-        <version>1.10.0-0.1.10</version>
+        <version>cloud-1.16.1-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
@@ -110,18 +110,5 @@
             </exclusions>
         </dependency>
     </dependencies>
-
-    <build>
-        <plugins>
-            <!--flink-cos-fs-base does not need to be deployed to the central repository-->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-deploy-plugin</artifactId>
-                <configuration>
-                    <skip>true</skip>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 
 </project>

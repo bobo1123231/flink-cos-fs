@@ -13,7 +13,7 @@
 
     <groupId>com.qcloud.cos</groupId>
     <artifactId>flink-cos-fs</artifactId>
-    <version>1.10.0-0.1.10</version>
+    <version>cloud-1.16.1-SNAPSHOT</version>
     <name>Flink : FileSystems : COS FS</name>
     <description>
         This project aims to provide COS's implementation of the Flink file system interface,
@@ -28,31 +28,22 @@
         </license>
     </licenses>
 
-    <developers>
-        <developer>
-            <name>iainyu</name>
-            <email>iainyu@tencent.com</email>
-        </developer>
-    </developers>
-
     <scm>
         <connection>scm:git:https://github.com/tencentyun/flink-cos-fs.git</connection>
         <developerConnection>scm:git:https://github.com/tencentyun/flink-cos-fs.git</developerConnection>
         <url>https://github.com/tencentyun/flink-cos-fs</url>
     </scm>
 
+    <!-- settings.xml配置: https://iwiki.woa.com/p/4015267903 -->
     <distributionManagement>
-        <repository>
-            <id>oss</id>
-            <name>flink-cos-fs</name>
-            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2</url>
-        </repository>
-
         <snapshotRepository>
-            <id>oss</id>
-            <name>flink-cos-fs</name>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <id>cloud-oceanus</id>
+            <url>https://mirrors.tencent.com/repository/maven/cloud-oceanus</url>
         </snapshotRepository>
+        <repository>
+            <id>cloud-oceanus</id>
+            <url>https://mirrors.tencent.com/repository/maven/cloud-oceanus</url>
+        </repository>
     </distributionManagement>
 
     <properties>
@@ -115,22 +106,6 @@
                 </executions>
             </plugin>
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-deploy-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>deploy</id>
-                        <phase>deploy</phase>
-                        <goals>
-                            <goal>deploy</goal>
-                        </goals>
-                        <configuration>
-                            <skip>true</skip>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
