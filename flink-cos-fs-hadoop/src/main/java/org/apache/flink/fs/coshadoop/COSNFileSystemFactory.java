@@ -21,7 +21,6 @@ package org.apache.flink.fs.coshadoop;
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.fs.cos.common.AbstractCOSFileSystemFactory;
 import org.apache.flink.fs.cos.common.writer.COSAccessHelper;
-import org.apache.flink.runtime.util.HadoopUtils;
 import org.apache.hadoop.fs.CosFileSystem;
 import org.apache.hadoop.fs.FileSystem;
 import org.apache.hadoop.fs.NativeFileSystemStore;
