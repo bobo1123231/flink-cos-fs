@@ -102,7 +102,7 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
                     String value = flinkConfig.getString(key, null);
                     conf.set(key, value);
                     if (CONFIG_KEYS_TO_SHADE.contains(key)) {
-                        if (value.startsWith("org.apache.hadoop.fs")) {
+                        if (value.startsWith(Constants.SHADING_VALUE_PREFIX)) {
                             conf.set(key, FLINK_SHADING_PREFIX + value);
                         }
                     }
