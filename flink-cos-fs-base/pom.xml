@@ -91,6 +91,18 @@
             </exclusions>
         </dependency>
 
+        <dependency>
+            <groupId>com.qcloud</groupId>
+            <artifactId>cosn-ranger-interface</artifactId>
+            <version>1.0.4</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.qcloud</groupId>
+            <artifactId>hadoop-ranger-client-for-hadoop</artifactId>
+            <version>3.1.0-4.1</version>
+        </dependency>
+
         <!-- HTTP client dependencies (required by Plugin ClassLoader isolation) -->
         <dependency>
             <groupId>org.apache.httpcomponents</groupId>
