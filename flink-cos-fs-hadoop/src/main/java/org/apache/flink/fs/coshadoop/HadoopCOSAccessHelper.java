@@ -107,4 +107,14 @@ public class HadoopCOSAccessHelper implements COSAccessHelper {
             throw new FileNotFoundException("No such file for the key '" + key + "'");
         }
     }
+
+    @Override
+    public boolean isPosixBucket() {
+        return this.store.isPosixBucket();
+    }
+
+    @Override
+    public void close() {
+        this.store.close();
+    }
 }

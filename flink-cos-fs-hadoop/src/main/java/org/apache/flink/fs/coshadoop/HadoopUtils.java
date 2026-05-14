@@ -19,6 +19,7 @@
 package org.apache.flink.fs.coshadoop;
 
 import org.apache.flink.configuration.ConfigConstants;
+
 import org.apache.hadoop.conf.Configuration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -72,7 +73,6 @@ public class HadoopUtils {
             }
         }
 
-
         final String hadoopConfigPath =
                 flinkConfiguration.getString(ConfigConstants.PATH_HADOOP_CONFIG, null);
         if (hadoopConfigPath != null) {
@@ -102,7 +102,6 @@ public class HadoopUtils {
                             key,
                             newKey,
                             value);
-
 
                     result.set(newKey, value);
                     foundHadoopConfiguration = true;

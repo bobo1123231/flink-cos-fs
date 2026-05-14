@@ -34,10 +34,10 @@ public class OceanusMetadataCredentialsEndpointProvider extends CredentialsEndpo
     public URI getCredentialsEndpoint() throws URISyntaxException, IOException {
         String credentialNamespace = "oceanus";
         String credentialNamespaceFromEnv = System.getenv("CREDENTIAL_NAMESPACE");
-        if (credentialNamespaceFromEnv != null && !credentialNamespaceFromEnv.isEmpty() ) {
+        if (credentialNamespaceFromEnv != null && !credentialNamespaceFromEnv.isEmpty()) {
             credentialNamespace = credentialNamespaceFromEnv;
         }
-        String URL = String.format("http://credentials-provider-service.%s:7856/access_key", credentialNamespace);
-        return new URI(URL);
+        String url = String.format("http://credentials-provider-service.%s:7856/access_key", credentialNamespace);
+        return new URI(url);
     }
 }

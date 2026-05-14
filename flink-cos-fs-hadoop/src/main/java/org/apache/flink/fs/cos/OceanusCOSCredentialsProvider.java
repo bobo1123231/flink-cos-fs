@@ -25,7 +25,6 @@ import com.qcloud.cos.auth.InstanceCredentialsFetcher;
 import com.qcloud.cos.auth.InstanceCredentialsProvider;
 import com.qcloud.cos.auth.InstanceProfileCredentials;
 import com.qcloud.cos.exception.CosClientException;
-
 import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.CosNConfigKeys;
 import org.apache.hadoop.fs.auth.AbstractCOSCredentialProvider;

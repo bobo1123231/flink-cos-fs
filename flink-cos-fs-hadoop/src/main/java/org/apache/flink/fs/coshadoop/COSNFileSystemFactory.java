@@ -21,6 +21,8 @@ package org.apache.flink.fs.coshadoop;
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.fs.cos.common.AbstractCOSFileSystemFactory;
 import org.apache.flink.fs.cos.common.writer.COSAccessHelper;
+
+import com.qcloud.chdfs.fs.CHDFSHadoopFileSystem;
 import org.apache.hadoop.fs.CosFileSystem;
 import org.apache.hadoop.fs.FileSystem;
 import org.apache.hadoop.fs.NativeFileSystemStore;
@@ -42,12 +44,15 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
 
     private static final String FLINK_SHADING_PREFIX = "org.apache.flink.fs.shaded.hadoop3.";
 
+    private static final Set<String> FLINK_TARGET_HADOOP_SHADE_PREFIX =
+            Collections.singleton("org.apache.hadoop.fs");
+
     /**
      * In order to simplify, we make flink cos configuration keys same with hadoop cos module. So,
      * we add all configuration key with prefix `fs.cosn` in flink conf to hadoop conf
      */
     private static final String[] FLINK_CONFIG_PREFIXES = {
-        "fs.cosn.", "fs.AbstractFileSystem.cosn."
+        "fs.cosn.", "fs.AbstractFileSystem.cosn.", "qcloud.object.", "fs.ofs.", "ofs."
     };
 
     public COSNFileSystemFactory() {
@@ -55,8 +60,11 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
     }
 
     @Override
-    protected FileSystem createHadoopFileSystem() {
-        return new CosFileSystem();
+    protected FileSystem createHadoopFileSystem(boolean isPosixProcess, NativeFileSystemStore nativeStore) {
+        if (isPosixProcess) {
+           return new CHDFSHadoopFileSystem();
+        }
+        return new CosFileSystem(nativeStore);
     }
 
     @Override
@@ -87,13 +95,24 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
         this.flinkConfig = config;
     }
 
+    private static String convertStringToHex(String str) {
+        StringBuilder stringBuilder = new StringBuilder();
+
+        char[] charArray = str.toCharArray();
+
+        for (char c : charArray) {
+            String charToHex = Integer.toHexString(c);
+            stringBuilder.append(charToHex);
+        }
+        return stringBuilder.toString();
+    }
+
     @Override
     protected org.apache.hadoop.conf.Configuration getHadoopConfiguration() {
         org.apache.hadoop.conf.Configuration conf = new org.apache.hadoop.conf.Configuration();
         if (flinkConfig == null) {
             return conf;
         }
-        conf = HadoopUtils.getHadoopConfiguration(flinkConfig);
 
         // read all configuration with prefix 'FLINK_CONFIG_PREFIXES'
         for (String key : flinkConfig.keySet()) {
@@ -101,15 +120,13 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
                 if (key.startsWith(prefix)) {
                     String value = flinkConfig.getString(key, null);
                     conf.set(key, value);
-                    if (CONFIG_KEYS_TO_SHADE.contains(key)) {
-                        if (value.startsWith(Constants.SHADING_VALUE_PREFIX)) {
-                            conf.set(key, FLINK_SHADING_PREFIX + value);
-                        }
+                    if (value.startsWith(Constants.SHADING_VALUE_PREFIX)) {
+                        String shadeValue = FLINK_SHADING_PREFIX + value;
+                        conf.set(key, shadeValue);
                     }
-                    LOG.debug(
-                            "Adding Flink config entry for {} as {} to Hadoop config",
-                            key,
-                            conf.get(key));
+                    if (!key.startsWith("fs.cosn.userinfo")) {
+                        LOG.info("Adding Flink config entry for {} as {} to Hadoop config", key, conf.get(key));
+                    }
                 }
             }
         }
