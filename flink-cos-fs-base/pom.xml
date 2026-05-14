@@ -140,7 +140,7 @@
                 </exclusion>
                 <exclusion>
                     <groupId>com.qcloud</groupId>
-                    <artifactId>cos_api</artifactId>
+                    <artifactId>cos_api-bundle</artifactId>
                 </exclusion>
                 <exclusion>
                     <groupId>com.qcloud</groupId>
