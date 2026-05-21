@@ -40,6 +40,12 @@
             <artifactId>cosn-ranger-interface</artifactId>
             <version>1.0.5</version>
         </dependency>
+
+        <dependency>
+            <groupId>com.qcloud.cos</groupId>
+            <artifactId>flink-goosefs-base</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

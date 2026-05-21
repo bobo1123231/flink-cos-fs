@@ -60,6 +60,7 @@
         <module>flink-cos-fs-hadoop</module>
         <module>flink-fs-hadoop-shaded</module>
         <module>flink-cos-fs-examples</module>
+        <module>flink-goosefs-base</module>
     </modules>
 
     <dependencies>
