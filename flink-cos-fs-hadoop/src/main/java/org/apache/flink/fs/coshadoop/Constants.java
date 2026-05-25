@@ -26,5 +26,5 @@ public final class Constants {
       .append("org.").append("apache.").append("hadoop.").append("fs").toString();
   public static final String FS_COSN_IMPL_KEY = "fs.cosn.impl";
   public static final String DEFAULT_FS_COSN_IMPL_VALUE = "com.qcloud.cos.goosefs.hadoop.CosNFileSystem";
-
+  public static final String GOOSEFS_FLINK_EXCLUDED_BUCKETS="goosefs.flink.excluded.buckets";
 }

@@ -18,11 +18,11 @@
 
 package org.apache.flink.fs.coshadoop;
 
+import com.qcloud.cos.goosefs.hadoop.CHDFSHadoopFileSystem;
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.fs.cos.common.AbstractCOSFileSystemFactory;
 import org.apache.flink.fs.cos.common.writer.COSAccessHelper;
 
-import com.qcloud.chdfs.fs.CHDFSHadoopFileSystem;
 import org.apache.flink.fs.goosefs.filesystem.factory.CosnFileSystemFactory;
 import org.apache.hadoop.fs.CosFileSystem;
 import org.apache.hadoop.fs.FileSystem;
@@ -69,7 +69,7 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
     @Override
     protected FileSystem createHadoopFileSystem(boolean isPosixProcess, NativeFileSystemStore nativeStore) {
         if (isPosixProcess) {
-           return new CHDFSHadoopFileSystem();
+            return new CHDFSHadoopFileSystem();
         }
         return new CosFileSystem(nativeStore);
     }
@@ -112,11 +112,44 @@ public class COSNFileSystemFactory extends AbstractCOSFileSystemFactory {
 
     @Override
     public org.apache.flink.core.fs.FileSystem create(URI fsUri) throws IOException {
-        if (isGooseFSEnable) {
-            cosnFileSystemFactory.setHadoopConfiguration(getHadoopConfiguration());
+        String authority = fsUri.getAuthority();
+        org.apache.hadoop.conf.Configuration hadoopConfiguration = getHadoopConfiguration();
+        LOG.info("authority: {}", authority);
+        
+        Boolean isExcludeBucket = isExcludeBucket(hadoopConfiguration, authority);
+
+        if (isGooseFSEnable && !isExcludeBucket) {
+            cosnFileSystemFactory.setHadoopConfiguration(hadoopConfiguration);
             return cosnFileSystemFactory.create(fsUri);
         }
         return super.create(fsUri);
+    }
+
+    private static Boolean isExcludeBucket(org.apache.hadoop.conf.Configuration hadoopConfiguration, String authority) {
+        if (authority == null || authority.trim().isEmpty()) {
+            LOG.info("authority is null or empty, isExcludeBucket: false");
+            return false;
+        }
+        
+        String buckets = hadoopConfiguration.get(Constants.GOOSEFS_FLINK_EXCLUDED_BUCKETS);
+        if (buckets == null || buckets.trim().isEmpty()) {
+            LOG.info("no exclude buckets configured, isExcludeBucket: false");
+            return false;
+        }
+        
+        String trimmedAuthority = authority.trim();
+        String[] bucketList = buckets.trim().split(",");
+        
+        for (String bucket : bucketList) {
+            String trimmedBucket = bucket.trim();
+            if (!trimmedBucket.isEmpty() && trimmedAuthority.equals(trimmedBucket)) {
+                LOG.info("authority: {}, isExcludeBucket: true", trimmedAuthority);
+                return true;
+            }
+        }
+        
+        LOG.info("authority: {}, isExcludeBucket: false", trimmedAuthority);
+        return false;
     }
 
     private static String convertStringToHex(String str) {

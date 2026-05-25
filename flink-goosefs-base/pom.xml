@@ -6,8 +6,7 @@
     <parent>
         <groupId>com.qcloud.cos</groupId>
         <artifactId>flink-cos-fs</artifactId>
-        <version>1.10.0-0.2.6</version>
-        <relativePath>../../flink-cos-fs/pom.xml</relativePath>
+        <version>cloud-1.16.1-SNAPSHOT</version>
     </parent>
 
     <artifactId>flink-goosefs-base</artifactId>

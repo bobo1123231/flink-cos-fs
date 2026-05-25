@@ -273,8 +273,7 @@ public class GooseFSUnderFSRecoverableFsDataOutputStream extends RecoverableFsDa
             .setRecursive(false)
             .setLoadMetadataType(LoadMetadataPType.ALWAYS)
             .setIsLoadMetadata(true)
-            .setCommonOptions(FileSystemMasterCommonPOptions.newBuilder()
-                .setSyncIntervalMs(0).build()).build();
+            .setCommonOptions(FileSystemOptions.commonDefaults(gooseFSFileSystem.getConf()).toBuilder().setSyncIntervalMs(0).build()).build();
 
         gooseFSFileSystem.loadMetadata(gfsDest, options);
       } catch (FileDoesNotExistException e) {
